@@ -32,10 +32,26 @@ The baseline version is a single column set in Helvetica, with a small chart in 
 | Chart | Small, detached from the page | Full content width, integrated |
 | Brand | No identity | GreenGrid header and footer |
 
+## The redesigned page
+
+A single A4 page, read from top to bottom:
+
+| Element | Content | Styling |
+|---|---|---|
+| Header | GreenGrid logo and a row of color dots | Full-width brand band |
+| Title | Page headline | Inter Black, up to 32 pt, accent blue |
+| Lead | Short summary of the page | Inter Light, 14 pt |
+| Chart | Renewable energy capacity, 2015 and 2024 | Full content width, two shades of blue |
+| Caption | Figure description | Inter Italic, 10 pt |
+| Body | Three sections: visual hierarchy, editorial structure, data presentation | Two columns, 9 pt, justified, 11 pt subheadings |
+| Footer | Slogan and the fictional company address | Full-width brand band |
+
 ## How it works
 
 - Colors, type sizes, margins and columns are defined once, in `python/style.py`.
 - The `StyledPDF` class draws the header and footer and provides title, lead, caption and column functions.
+- The page grid uses 20 mm side margins and an 8 mm gap between the two columns.
+- Both columns start on the same line of a baseline grid, and body lines are justified word by word.
 - The title size is fitted to the content width automatically.
 - Body text is split between two columns line by line, without leaving a subheading stranded at the bottom of a column.
 - A 10 mm print-safe margin is kept for the header and footer layout.
